@@ -42,7 +42,103 @@ h1{
     bottom:0;
     left:0; 
     background-color: #F3BC56;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap:10px;
     
+}
+
+.event_map_calendar_wrapper{
+    grid-column: 2/3;
+    align-self: center;
+    justify-self: center;
+    background-color: transparent;
+}
+
+.menu_button{
+    font-family:"dindong";
+    font-size: 2em;
+    color: #F3BC56;
+    background-color: #C31515;
+    border: 3px solid #C31515;
+    align-items: center;
+    justify-items: center;
+    height: fit-content;
+    width: fit-content;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    flex-shrink:0;
+    display: flex;
+    cursor: pointer; 
+    grid-row: 2;
+    text-align: center;
+    justify-self: center;
+    align-self: center;
+    text-decoration: none
+}
+
+.menu_button:hover{
+    color: #c31515;
+    background-color: #F3BC56;
+    border: 3px solid #C31515;
+}
+
+.countdown_event_wrapper{
+    height: 150px;
+    grid-column: 2/3;
+    grid-row: 2;
+    background-color: transparent;
+    /* padding-top:25px; */
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    
+}
+.countdown{
+    font-family: "sligoil";
+    font-size: 4em;
+    height:fit-content;
+    color:#c31515;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+   
+    text-align: center;
+}
+.countdown_label_wrapper{
+    justify-content: center;
+    justify-self: center;
+    align-items: center;
+    display: grid;
+    grid-column: 1/-1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: transparent;
+    width: 100%;
+    max-width: 483px;
+
+}
+.countdown_labels{
+    font-family: "sligoil";
+    font-size: 1em;
+    color:#5A0808;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: transparent;
+    grid-row: 2;
+
+}
+
+
+.blurb{
+    font-family: "dindong";
+    font-size: 1em;
+    color: #5A0808;
+    background-color: transparent;
+    text-align: left;
+
+
 }
 .map{
   /* background-image: url("./assets/Map.svg");
@@ -148,6 +244,12 @@ h1{
     flex-shrink: 0;
     cursor: pointer;
 }
+.fortune_icon.active{
+     border: 2px solid #C31515;
+    background-color: #F3BC56;
+    color: #C31515;
+}
+
 
 .lantern_icon{
     width: 18px;
@@ -226,6 +328,7 @@ h1{
     background-color: #E7DDC9;
     visibility: hidden;
     padding: 10px;
+    padding-top: 20px;
     margin: 0;
     /* align-content: flex-start; */
 }
@@ -238,6 +341,13 @@ h1{
     color:#5A0808;
     text-align: left;
     cursor: pointer;
+  
+}
+.window_event_title{
+    font-family: "dindong";
+    font-size: 1.5em;
+    color:#5A0808;
+    text-align: left;
   
 }
 .break {
@@ -286,9 +396,11 @@ h1{
 .back_button:hover{
     color: #C31515;
     background-color: #F3BC56;
-
+    
 
 }
+
+
 /*SVG style starts here*/
 
 /* firework svg */
