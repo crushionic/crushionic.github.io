@@ -1,0 +1,163 @@
+document.addEventListener("DOMContentLoaded", (event)=>{
+    
+    
+    //time change code
+    const mockTime = new Date('2027-01-23T12:00:00Z').getTime();
+    const OriginalDate = Date;
+
+    window.Date = class extends OriginalDate {
+    constructor(...args) {
+        super(...(args.length === 0 ? [mockTime] : args));
+    }
+    static now() {
+        return mockTime;
+    }
+    };
+
+
+    const watch_so_far = document.getElementById('watch_so_far');
+    const until_the = document.querySelector('.until_the');
+    const year_of_the_fire_goat = document.querySelector('.year_of_the_fire_goat');
+    const countdown = document.querySelector('.countdown');
+    // COUNTDOWN------------------
+        function addZero(x){
+            return String(x).padStart(2, '0');
+        } 
+
+        var countdownDate = new Date("Feb 6, 2027 10:56:00")
+
+        var update = setInterval(function(){
+
+            var now = new Date().getTime();
+            var distance = countdownDate - now;
+
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (distance <= 0){
+                document.querySelector('.countdown_event_wrapper').style.visibility = 'hidden';
+                until_the.style.visibility = 'hidden';
+                year_of_the_fire_goat.style.visibility = 'hidden';
+                watch_so_far.innerHTML = "Watch Back";
+
+            }
+            else{
+            countdown.innerHTML = addZero(days) + ":" + addZero(hours) +":"+ addZero(minutes)+":"+addZero(seconds);
+            }
+
+        })
+
+    //BACKGROUND ANIMATION
+        const frames = [
+            'animation/frame_01.png',
+            'animation/frame_02.png',
+            'animation/frame_03.png',
+            'animation/frame_04.png',
+            'animation/frame_05.png',
+            'animation/frame_06.png',
+            'animation/frame_07.png',
+            'animation/frame_08.png',
+            'animation/frame_09.png',
+            'animation/frame_10.png',
+            'animation/frame_11.png',
+            'animation/frame_12.png',
+            'animation/frame_13.png',
+            'animation/frame_14.png',
+            'animation/frame_15.png',
+            'animation/frame_16.png',
+            'animation/frame_17.png',
+            'animation/frame_18.png',
+            'animation/frame_19.png',
+            'animation/frame_20.png',
+            'animation/frame_21.png',
+            'animation/frame_22.png',
+            'animation/frame_23.png',
+            'animation/frame_24.png',
+            'animation/frame_25.png',
+            'animation/frame_26.png',
+            'animation/frame_27.png',
+            'animation/frame_28.png',
+            'animation/frame_29.png',
+            'animation/frame_30.png',
+            'animation/frame_31.png',
+            'animation/frame_32.png',
+            'animation/frame_33.png',
+            'animation/frame_34.png',
+            'animation/frame_35.png',
+            'animation/frame_36.png',
+            'animation/frame_37.png',
+            'animation/frame_38.png',
+            'animation/frame_39.png',
+            'animation/frame_40.png',
+            'animation/frame_41.png',
+            'animation/frame_42.png',
+            'animation/frame_43.png',
+            'animation/frame_44.png',
+            'animation/frame_45.png',
+            'animation/frame_46.png'
+        ]
+
+        var now = new Date().getTime();
+        var distance = countdownDate - now;
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+        //REAL CODE
+        var lastFrameIndex = -days + 38;
+
+        //FOR TEST ONLY
+        // var lastFrameIndex = 30;
+        console.log(lastFrameIndex);
+
+        // frames.forEach(src => {new Image().src = src;});
+        const currentFrame = document.getElementById('current_frame');
+        // let i = 0;
+
+        // setInterval(() => {
+        //     i = (i+1) % frames.length;
+        //     currentFrame.src = frames[i];
+
+        // }, 1000/6);
+        if (lastFrameIndex < 0){
+            currentFrame.src = frames[0];
+        }
+        else{
+            currentFrame.src = frames[lastFrameIndex];
+        }
+        
+        
+        let animationPlaying = false;
+
+        function playAnimation() {
+            if (animationPlaying) return;
+            animationPlaying = true;
+
+            const animationSpeed = 1000/6;
+            const start = performance.now();
+            let lastFrame = -1;
+
+            function step(now) {
+                const i = Math.floor((now-start)/animationSpeed);
+                if (i >= lastFrameIndex){
+                    animationPlaying = false;
+                    return;
+                }
+                if (i !== lastFrame){
+                    currentFrame.src = frames[i];
+                    lastFrame = i;
+                }
+                requestAnimationFrame(step);
+
+            }
+            requestAnimationFrame(step);
+
+        }
+
+        
+        watch_so_far.addEventListener('click', event=>{
+            console.log('anim start');
+            playAnimation();
+        })
+
+    });

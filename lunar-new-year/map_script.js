@@ -29,6 +29,109 @@ document.addEventListener("DOMContentLoaded", (event)=>{
 
     })
 
+//BACKGROUND ANIMATION
+    // const frames = [
+    //     'animation/frame_01.png',
+    //     'animation/frame_02.png',
+    //     'animation/frame_03.png',
+    //     'animation/frame_04.png',
+    //     'animation/frame_05.png',
+    //     'animation/frame_06.png',
+    //     'animation/frame_07.png',
+    //     'animation/frame_08.png',
+    //     'animation/frame_09.png',
+    //     'animation/frame_10.png',
+    //     'animation/frame_11.png',
+    //     'animation/frame_12.png',
+    //     'animation/frame_13.png',
+    //     'animation/frame_14.png',
+    //     'animation/frame_15.png',
+    //     'animation/frame_16.png',
+    //     'animation/frame_17.png',
+    //     'animation/frame_18.png',
+    //     'animation/frame_19.png',
+    //     'animation/frame_20.png',
+    //     'animation/frame_21.png',
+    //     'animation/frame_22.png',
+    //     'animation/frame_23.png',
+    //     'animation/frame_24.png',
+    //     'animation/frame_25.png',
+    //     'animation/frame_26.png',
+    //     'animation/frame_27.png',
+    //     'animation/frame_28.png',
+    //     'animation/frame_29.png',
+    //     'animation/frame_30.png',
+    //     'animation/frame_31.png',
+    //     'animation/frame_32.png',
+    //     'animation/frame_33.png',
+    //     'animation/frame_34.png',
+    //     'animation/frame_35.png',
+    //     'animation/frame_36.png',
+    //     'animation/frame_37.png',
+    //     'animation/frame_38.png',
+    //     'animation/frame_39.png',
+    //     'animation/frame_40.png',
+    //     'animation/frame_41.png',
+    //     'animation/frame_42.png',
+    //     'animation/frame_43.png',
+    //     'animation/frame_44.png',
+    //     'animation/frame_45.png',
+    //     'animation/frame_46.png'
+    // ]
+
+    // var now = new Date().getTime();
+    // var distance = countdownDate - now;
+    // var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    // var frameIndex = -days + 38;
+    // console.log(frameIndex);
+
+    // // frames.forEach(src => {new Image().src = src;});
+    // // const currentFrame = document.getElementById('current_frame');
+    // // let i = 0;
+
+    // // setInterval(() => {
+    // //     i = (i+1) % frames.length;
+    // //     currentFrame.src = frames[i];
+
+    // // }, 1000/6);
+    
+    // let animationPlaying = false;
+
+    // function playAnimation() {
+    //     if (animationPlaying = true){
+    //         return;
+    //     }
+    //     animationPlaying = true;
+
+    //     const animationSpeed = 1000/6;
+    //     const start = performance.now();
+    //     let lastFrame = -1;
+
+    //     function step(now) {
+    //         const i = Math.floor((now-start)/animationSpeed);
+    //         if (i >= frames.length){
+    //             animationPlaying = false;
+    //             return;
+    //         }
+    //         if (i !== last){
+    //             currentFrame.src = frames[i];
+    //             last = i;
+    //         }
+    //         requestAnimationFrame(step);
+
+    //     }
+    //     requestAnimationFrame(step);
+
+    // }
+
+    // const watch_so_far = document.getElementById('watch_so_far');
+    // watch_so_far.addEventListener('click', event=>{
+    //     console.log('anim start');
+    //     playAnimation();
+    // })
+    
+
 // MAP------------------------------
     const map = document.querySelector('.map');
     const event_menu = document.querySelector('.event_menu');
@@ -58,7 +161,7 @@ document.addEventListener("DOMContentLoaded", (event)=>{
 
     //FLOWER MARKET FAIR EVENT 1-------------------------------
 
-    const flower_event_button = document.getElementById('flower_title_button');
+    // const flower_event_button = document.getElementById('flower_title_button');
     const flower_event = document.getElementById('flower_event');
     const flower_event_title = document.getElementById('flower_title');
     const flower_map_icon_top = document.getElementById('flower_map_icon_top');
