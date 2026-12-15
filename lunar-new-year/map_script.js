@@ -1,6 +1,21 @@
 
+    // const mockTime = new Date('2027-02-01T12:00:00Z').getTime();
+    // const OriginalDate = Date;
+
+    // window.Date = class extends OriginalDate {
+    // constructor(...args) {
+    //     super(...(args.length === 0 ? [mockTime] : args));
+    // }
+    // static now() {
+    //     return mockTime;
+    // }
+    // };
+
 document.addEventListener("DOMContentLoaded", (event)=>{
     
+
+
+
     //back button from events
     // const back_to_landing_button = document.querySelector('.bottom_menu_back_button');
 
@@ -14,6 +29,8 @@ document.addEventListener("DOMContentLoaded", (event)=>{
     } 
     var countdownDate = new Date("Feb 6, 2027 10:56:00")
 
+
+    const countdown = document.querySelector('.countdown');
     var update = setInterval(function(){
 
         var now = new Date().getTime();
@@ -24,9 +41,14 @@ document.addEventListener("DOMContentLoaded", (event)=>{
         var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        document.querySelector('.countdown').innerHTML = addZero(days) + ":" + addZero(hours) +":"+ addZero(minutes)+":"+addZero(seconds);
+            if (distance <= 0){
+                document.querySelector('.countdown_event_wrapper').style.visibility = 'hidden';
+                document.getElementById('map_happy_new_year').style.visibility = 'visible';
 
-
+            }
+            else{
+            countdown.innerHTML = addZero(days) + ":" + addZero(hours) +":"+ addZero(minutes)+":"+addZero(seconds);
+            }
     })
 
 //BACKGROUND ANIMATION
