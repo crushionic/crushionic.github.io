@@ -2,8 +2,7 @@ document.addEventListener("DOMContentLoaded", (event)=>{
     
     
     //time change code
-
-    // const mockTime = new Date('2027-02-01T12:00:00Z').getTime();
+    // const mockTime = new Date('2027-01-18T12:00:00Z').getTime();
     // const OriginalDate = Date;
 
     // window.Date = class extends OriginalDate {
@@ -21,6 +20,7 @@ document.addEventListener("DOMContentLoaded", (event)=>{
     const year_of_the_fire_goat = document.querySelector('.year_of_the_fire_goat');
     const countdown = document.querySelector('.countdown');
     const happyNewYear = document.querySelector('.happy_new_year');
+
     // COUNTDOWN------------------
         function addZero(x){
             return String(x).padStart(2, '0');
@@ -197,6 +197,8 @@ document.addEventListener("DOMContentLoaded", (event)=>{
         //     currentFrame.src = frames[i];
 
         // }, 1000/6);
+
+        // frameindex stuff
         if (lastFrameIndex < 0){
             currentFrame.src = frames[0];
         }

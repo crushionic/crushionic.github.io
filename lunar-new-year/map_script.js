@@ -1,5 +1,8 @@
 
-    // const mockTime = new Date('2027-02-01T12:00:00Z').getTime();
+
+document.addEventListener("DOMContentLoaded", (event)=>{
+    
+    // const mockTime = new Date('2027-01-15T12:00:00Z').getTime();
     // const OriginalDate = Date;
 
     // window.Date = class extends OriginalDate {
@@ -10,9 +13,6 @@
     //     return mockTime;
     // }
     // };
-
-document.addEventListener("DOMContentLoaded", (event)=>{
-    
 
 
 
